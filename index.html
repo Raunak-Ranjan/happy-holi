@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Holi Betu ❤️</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --pink: #ff4d94;
+            --blue: #4db8ff;
+            --yellow: #ffd93d;
+            --green: #6BCB77;
+            --purple: #9d4edd;
+            --romantic-bg: linear-gradient(135deg, #fff5f7 0%, #ffeef2 100%);
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: var(--romantic-bg);
+            color: #444;
+        }
+
+        h1, h2, .romantic-font {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+        }
+
+        /* --- UTILITIES --- */
+        .hidden { display: none !important; }
+        .section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- 1. ENTRY SCREEN --- */
+        #entry-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: #fff;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+        }
+
+        .canvas-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 10;
+            animation: fadeIn 2s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--pink);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn-enter {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 148, 0.3);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn-enter:hover {
+            transform: scale(1.05);
+            background: #e63980;
+        }
+
+        /* --- 2. COLOR SPLASH GAME --- */
+        .avatar-container {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            margin-bottom: 30px;
+        }
+
+        #avatar-svg {
+            width: 100%;
+            height: 100%;
+            fill: #eee;
+            transition: fill 1s ease;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+
+        .color-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .color-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .color-btn:active { transform: scale(0.9); }
+
+        .score-box {
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--pink);
+            background: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        #splash-msg {
+            margin-top: 15px;
+            font-weight: 500;
+            min-height: 24px;
+            color: #555;
+        }
+
+        /* --- 3. LOVE NOTES (Floating Balloons) --- */
+        .balloon-area {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 75px;
+            background: var(--pink);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 4s infinite ease-in-out;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            width: 2px;
+            height: 20px;
+            background: #999;
+        }
+
+        /* --- 4. PROTECT MY HEART GAME --- */
+        #heart-game {
+            background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid white;
+            cursor: crosshair;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+
+        .meter-container {
+            width: 80%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #love-meter {
+            width: 0%;
+            height: 100%;
+            background: var(--pink);
+            transition: width 0.3s;
+        }
+
+        /* --- 5. MEMORY SCRAPBOOK --- */
+        .scrapbook {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .memory-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: rotate(var(--rot));
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .memory-card.visible {
+            opacity: 1;
+            transform: rotate(var(--rot)) translateY(0);
+        }
+
+        .memory-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+        /* --- 6. FINAL ENDING --- */
+        #final-section {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .lantern {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: orange;
+            border-radius: 5px;
+            box-shadow: 0 0 20px orange;
+            animation: rise 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        .pulse-heart {
+            font-size: 80px;
+            color: #ff4d94;
+            animation: heartBeat 1.5s infinite;
+            margin: 20px 0;
+            text-shadow: 0 0 30px rgba(255, 77, 148, 0.5);
+        }
+
+        /* --- MUSIC TOGGLE --- */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            z-index: 2000;
+            font-size: 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.1); } 40% { transform: scale(1); } 60% { transform: scale(1.1); } }
+        @keyframes rise { 
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Splash Animation Class */
+        .splash-effect {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: splashAnim 0.6s ease-out forwards;
+        }
+
+        @keyframes splashAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2.2rem; }
+            .memory-card { transform: rotate(0deg) !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ENTRY SCREEN -->
+    <div id="entry-screen">
+        <canvas id="entry-canvas" class="canvas-bg"></canvas>
+        <div class="section hero-content">
+            <h1 class="hero-title">Happy Holi, My Love ❤️</h1>
+            <p class="hero-sub">Ready to get colored by me?</p>
+            <button class="btn-enter" onclick="startCelebration()">Enter the Celebration</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (Hidden initially) -->
+    <div id="main-content" class="hidden">
+        
+        <!-- 2. COLOR SPLASH SECTION -->
+        <section class="section">
+            <h2 class="romantic-font">Color My World</h2>
+            <div class="avatar-container">
+                <svg id="avatar-svg" viewBox="0 0 24 24">
+                    <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10,10-4.48,10-10S17.52,2,12,2ZM12,6c1.93,0,3.5,1.57,3.5,3.5s-1.57,3.5-3.5,3.5-3.5-1.57-3.5-3.5,1.57-3.5,3.5-3.5ZM12,20c-2.03,0-3.8-1.11-4.75-2.75.19-.61,.58-1.17,1.1-1.61,1.11-.93,2.44-1.44,3.65-1.44s2.54,.51,3.65,1.44c.52,.44,.91,1,1.1,1.61-.95,1.64-2.72,2.75-4.75,2.75Z"/>
+                </svg>
+                <div id="splash-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none;"></div>
+            </div>
+
+            <div class="color-buttons">
+                <button class="color-btn" style="background: var(--pink);" onclick="applyColor('var(--pink)', 'Pink with my love 💗')"></button>
+                <button class="color-btn" style="background: var(--blue);" onclick="applyColor('var(--blue)', 'Cool and calm like you 💙')"></button>
+                <button class="color-btn" style="background: var(--yellow);" onclick="applyColor('var(--yellow)', 'You are my sunshine ☀️')"></button>
+                <button class="color-btn" style="background: var(--green);" onclick="applyColor('var(--green)', 'Fresh like our bond 🌿')"></button>
+                <button class="color-btn" style="background: var(--purple);" onclick="applyColor('var(--purple)', 'Royalty in my heart 👑')"></button>
+            </div>
+
+            <p id="splash-msg"></p>
+            <div class="score-box">Colored: <span id="color-count">0</span> times</div>
+        </section>
+
+        <!-- 3. LOVE NOTES SECTION -->
+        <section class="section" style="background: #fffafa;">
+            <h2 class="romantic-font">Pop a Balloon for a Note 🎈</h2>
+            <div class="balloon-area" id="balloon-area"></div>
+            <p id="note-display" style="font-style: italic; text-align: center; color: var(--pink); font-size: 1.2rem; padding: 0 20px;"></p>
+        </section>
+
+        <!-- 4. PROTECT MY HEART -->
+        <section class="section">
+            <h2 class="romantic-font">Protect My Heart 💖</h2>
+            <p style="margin-bottom: 10px; font-size: 0.9rem;">Catch the falling hearts to fill the Love Meter!</p>
+            <div class="meter-container"><div id="love-meter"></div></div>
+            <div id="heart-game"></div>
+        </section>
+
+        <!-- 5. MEMORY SECTION -->
+        <section class="section">
+            <h2 class="romantic-font" style="margin-bottom: 30px;">Our Colorful Memories</h2>
+            <div class="scrapbook">
+                <div class="memory-card" style="--rot: -2deg;">
+                    <img src="img1.jpg" class="memory-img" alt="Our Memory">
+                    <p style="text-align: center; font-style: italic;">"The first time we met..."</p>
+                </div>
+                <div class="memory-card" style="--rot: 3deg;">
+                    <img src="img2.jpg" class="memory-img" alt="Our Memory">
+                    <p style="text-align: center; font-style: italic;">"That late night conversation..."</p>
+                </div>
+                <div class="memory-card" style="--rot: -1deg;">
+                    <img src="img3.jpg" class="memory-img" alt="Our Memory">
+                    <p style="text-align: center; font-style: italic;">"Every day is colorful with you."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FINAL SECTION -->
+        <section class="section" id="final-section">
+            <div id="lantern-container"></div>
+            <div class="pulse-heart">❤️</div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Happy Holi, My Life</h1>
+            <p style="max-width: 80%; font-size: 1.2rem; line-height: 1.6;">
+                "This Holi, I just want to color your life with happiness, laughter, and endless love."
+            </p>
+            <div style="margin-top: 40px;">
+                <button class="btn-enter" onclick="createConfetti()">Spread More Joy! ✨</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- AUDIO TOGGLE -->
+    <div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+    <script>
+        // --- DATA ---
+        const loveNotes = [
+            "You are the most beautiful color in my life. 🌈",
+            "My life was a blank canvas until you arrived. 🎨",
+            "Every heartbeat of mine says your name. ❤️",
+            "I love you more than all the gulal in the world! 🌸",
+            "You're the sweetness in my gujiya. 🥟",
+            "Your smile is my favorite festival. ✨",
+            "May our love grow more colorful every year. 💑",
+            "I promise to keep your life vibrant forever. 💍"
+        ];
+
+        let colorCount = 0;
+        let lovePoints = 0;
+        let isMusicPlaying = false;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // --- UTILS ---
+        function playPopSound() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // --- 1. ENTRY ANIMATION (CANVAS) ---
+        const canvas = document.getElementById('entry-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                const colors = ['#ff4d94', '#4db8ff', '#ffd93d', '#6BCB77', '#9d4edd'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random();
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) particles.push(new Particle());
+        }
+
+        function animateEntry() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateEntry);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        initParticles();
+        animateEntry();
+
+       function startCelebration() {
+    const music = document.getElementById('bg-music');
+    music.volume = 0.07;   // 🔊 Set volume to 7%
+    music.play();
+
+    const entry = document.getElementById('entry-screen');
+    entry.style.transition = 'opacity 1s ease';
+    entry.style.opacity = '0';
+
+    setTimeout(() => {
+        entry.classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        initBalloons();
+        initHeartGame();
+        initLanterns();
+        observeMemories();
+    }, 1000);
+}
+
+        // --- 2. COLOR SPLASH ---
+        function applyColor(color, msg) {
+            const avatar = document.getElementById('avatar-svg');
+            avatar.style.fill = color;
+            
+            colorCount++;
+            document.getElementById('color-count').innerText = colorCount;
+            document.getElementById('splash-msg').innerText = msg;
+            
+            playPopSound();
+            createSplash(color);
+        }
+
+        function createSplash(color) {
+            const container = document.querySelector('.avatar-container');
+            for(let i=0; i<8; i++) {
+                const splash = document.createElement('div');
+                splash.className = 'splash-effect';
+                splash.style.background = color;
+                splash.style.width = '20px';
+                splash.style.height = '20px';
+                splash.style.left = Math.random() * 80 + 10 + '%';
+                splash.style.top = Math.random() * 80 + 10 + '%';
+                container.appendChild(splash);
+                setTimeout(() => splash.remove(), 600);
+            }
+        }
+
+        // --- 3. BALLOON GAME ---
+        function initBalloons() {
+            const area = document.getElementById('balloon-area');
+            const colors = ['#ff4d94', '#4db8ff', '#ffd93d', '#6BCB77', '#9d4edd'];
+            for (let i = 0; i < 10; i++) {
+                createBalloon(area, colors);
+            }
+        }
+
+        function createBalloon(area, colors) {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.style.background = colors[Math.floor(Math.random() * colors.length)];
+            b.style.left = Math.random() * 80 + 5 + '%';
+            b.style.top = Math.random() * 60 + 10 + '%';
+            b.style.animationDelay = Math.random() * 2 + 's';
+            b.innerHTML = '🎈';
+            
+            b.onclick = () => {
+                playPopSound();
+                b.style.transform = 'scale(2)';
+                b.style.opacity = '0';
+                document.getElementById('note-display').innerText = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+                setTimeout(() => {
+                    b.remove();
+                    createBalloon(area, colors);
+                }, 500);
+            };
+            area.appendChild(b);
+        }
+
+        // --- 4. HEART GAME ---
+        function initHeartGame() {
+            const game = document.getElementById('heart-game');
+            setInterval(() => {
+                if (document.getElementById('main-content').classList.contains('hidden')) return;
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 90 + '%';
+                heart.style.top = '-50px';
+                game.appendChild(heart);
+
+                let pos = -50;
+                const fall = setInterval(() => {
+                    pos += 3;
+                    heart.style.top = pos + 'px';
+                    if (pos > 500) {
+                        clearInterval(fall);
+                        heart.remove();
+                    }
+                }, 20);
+
+                heart.onclick = () => {
+                    lovePoints += 5;
+                    updateMeter();
+                    clearInterval(fall);
+                    heart.innerHTML = '✨';
+                    setTimeout(() => heart.remove(), 200);
+                };
+            }, 1000);
+        }
+
+        function updateMeter() {
+            const meter = document.getElementById('love-meter');
+            meter.style.width = Math.min(lovePoints, 100) + '%';
+            if (lovePoints >= 100 && lovePoints < 105) {
+                document.querySelector('#heart-game').insertAdjacentHTML('afterbegin', '<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.8); z-index:100; font-weight:bold; color:var(--pink);">You’ve won my heart forever 💞</div>');
+            }
+        }
+
+        // --- 5. MEMORY OBSERVER ---
+        function observeMemories() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.memory-card').forEach(card => observer.observe(card));
+        }
+
+        // --- 6. LANTERNS & CONFETTI ---
+        function initLanterns() {
+            const container = document.getElementById('lantern-container');
+            for(let i=0; i<15; i++) {
+                const l = document.createElement('div');
+                l.className = 'lantern';
+                l.style.left = Math.random() * 100 + '%';
+                l.style.animationDelay = Math.random() * 10 + 's';
+                l.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(l);
+            }
+        }
+
+        function createConfetti() {
+            for(let i=0; i<50; i++) {
+                const c = document.createElement('div');
+                c.style.position = 'fixed';
+                c.style.width = '10px';
+                c.style.height = '10px';
+                c.style.background = ['#ff4d94', '#4db8ff', '#ffd93d', '#6BCB77', '#9d4edd'][Math.floor(Math.random() * 5)];
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-10px';
+                c.style.zIndex = '3000';
+                c.style.borderRadius = '50%';
+                document.body.appendChild(c);
+
+                const anim = c.animate([
+                    { transform: 'translateY(0) rotate(0)', opacity: 1 },
+                    { transform: `translateY(100vh) translateX(${Math.random()*200-100}px) rotate(720deg)`, opacity: 0 }
+                ], { duration: Math.random() * 3000 + 2000, easing: 'linear' });
+
+                anim.onfinish = () => c.remove();
+            }
+        }
+
+        function toggleMusic() {
+    const music = document.getElementById('bg-music');
+    const btn = document.querySelector('.music-btn');
+
+    if (music.paused) {
+        music.play();
+        btn.innerText = "🔇";
+    } else {
+        music.pause();
+        btn.innerText = "🎵";
+    }
+}
+    </script>
+    <audio id="bg-music" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
